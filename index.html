@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
+<title>易 · 六爻六十四卦</title>
+<meta name="description" content="六爻占卜与六十四卦图鉴：金钱卦、大衍筮法、梅花易数等五种起卦方式，卦爻辞、纳甲排盘与太极生卦演化图。" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#/cast">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#1d1d1f" stroke-width="4"/><path d="M50 2a48 48 0 0 1 0 96a24 24 0 0 1 0-48a24 24 0 0 0 0-48z" fill="#1d1d1f"/><circle cx="50" cy="26" r="7" fill="#1d1d1f"/><circle cx="50" cy="74" r="7" fill="#fff"/></svg>
+    <span>易 · 六爻</span>
+  </a>
+  <nav id="navLinks">
+    <a href="#/cast" data-r="cast">起卦</a>
+    <a href="#/origin" data-r="origin">太极生卦</a>
+    <a href="#/hexagrams" data-r="hexagrams">六十四卦</a>
+    <a href="#/learn" data-r="learn">入门</a>
+    <a href="#/history" data-r="history">记录</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ 起卦 ============ -->
+  <section class="page" id="page-cast">
+    <div class="cast">
+      <div class="card stage" id="stage">
+        <canvas id="scene"></canvas>
+        <div class="stage-fallback" id="stageFallback" hidden>当前环境无法加载 3D 卦台，起卦与解读功能不受影响。</div>
+        <div class="stage-top">
+          <div class="chip" id="stageChip">卦台 · 先天八卦盘</div>
+          <button class="icon-btn" id="soundBtn" title="音效开关" aria-label="音效开关">♪</button>
+        </div>
+        <div class="stage-hud" id="stageHud"></div>
+      </div>
+      <aside class="card wizard" id="wizard"></aside>
+    </div>
+    <div id="reading"></div>
+  </section>
+
+  <!-- ============ 太极生卦 ============ -->
+  <section class="page" id="page-origin" hidden>
+    <div class="page-head">
+      <h1>太极生卦</h1>
+      <p>「易有太极，是生两仪，两仪生四象，四象生八卦。」八卦两两相重，遂成六十四卦。每一层都是在上一层的每一格之上，再各加一阳、一阴——一分为二，层层加倍。</p>
+    </div>
+    <div class="card evo">
+      <div class="evo-bar">
+        <div class="seg" id="evoSeg"></div>
+        <button class="btn" id="evoPlay">▶ 演示演化</button>
+      </div>
+      <div class="evo-body">
+        <div class="evo-scroll"><div class="evo-chart" id="evoChart"></div></div>
+        <div class="evo-info" id="evoInfo"></div>
+      </div>
+    </div>
+
+    <div class="sec-title"><h2>八卦</h2><p>三爻成卦，各有其象。下列次序为先天数：乾一、兑二、离三、震四、巽五、坎六、艮七、坤八。</p></div>
+    <div class="tri-grid" id="triGrid"></div>
+
+    <div class="sec-title"><h2>八卦相重</h2><p>任选一个下卦（内卦）和一个上卦（外卦），叠在一起就是一个六爻卦。8 × 8 = 64。</p></div>
+    <div class="card combine" id="combine"></div>
+  </section>
+
+  <!-- ============ 六十四卦 ============ -->
+  <section class="page" id="page-hexagrams" hidden>
+    <div class="page-head">
+      <h1>六十四卦</h1>
+      <p>点开任意一卦，查看卦辞、大象、六爻爻辞、意象与白话提要，以及它的错卦、综卦、互卦。</p>
+    </div>
+    <div class="toolbar">
+      <input class="input" id="hexSearch" type="search" placeholder="搜索卦名、卦序或关键词，如“泰”“11”“等待”" />
+      <div class="seg" id="hexView">
+        <button data-v="seq" class="on">文王卦序</button>
+        <button data-v="matrix">先天方阵</button>
+        <button data-v="palace">京房八宫</button>
+      </div>
+    </div>
+    <div id="hexList"></div>
+  </section>
+
+  <!-- ============ 入门 ============ -->
+  <section class="page" id="page-learn" hidden>
+    <div class="page-head">
+      <h1>六爻入门</h1>
+      <p>看懂一个卦，只需要几个概念。读完这一页，再回去起卦，解读里的每一栏都能对上号。</p>
+    </div>
+    <div class="learn">
+      <article class="card">
+        <h3>爻与卦</h3>
+        <p><b>爻</b>是最小单位，只有两种：阳爻 <span class="mono">⚊</span>（一条长线）和阴爻 <span class="mono">⚋</span>（中间断开）。三个爻叠成一个<b>八卦</b>（经卦），两个八卦上下相叠成一个六爻的<b>重卦</b>，共六十四种。</p>
+        <p>六爻<b>自下而上</b>排列，依次叫初、二、三、四、五、上。阳爻称“九”，阴爻称“六”，所以有“初九”“六二”“上六”这样的名字。下面三爻是<b>内卦</b>（下卦），多指自己与事情的内因、开端；上面三爻是<b>外卦</b>（上卦），多指外界与事情的后续。</p>
+      </article>
+      <article class="card">
+        <h3>四种爻值与变爻</h3>
+        <p>起卦时每一爻会得到 6、7、8、9 四个数之一。7 和 8 是“少”，安静不变；6 和 9 是“老”，物极必反，要变成相反的爻，称为<b>变爻（动爻）</b>。</p>
+        <table class="tbl">
+          <tr><th>数</th><th>名称</th><th>爻</th><th>金钱卦</th><th>是否变</th></tr>
+          <tr><td>6</td><td>老阴（交）</td><td>阴</td><td>三字</td><td>变为阳</td></tr>
+          <tr><td>7</td><td>少阳（单）</td><td>阳</td><td>一背两字</td><td>不变</td></tr>
+          <tr><td>8</td><td>少阴（拆）</td><td>阴</td><td>两背一字</td><td>不变</td></tr>
+          <tr><td>9</td><td>老阳（重）</td><td>阳</td><td>三背</td><td>变为阴</td></tr>
+        </table>
+      </article>
+      <article class="card">
+        <h3>本卦、变卦与互错综</h3>
+        <p><b>本卦</b>是摇出来的卦，代表当下的处境。把其中的变爻翻转，得到<b>变卦</b>（之卦），代表事情的去向。没有变爻就叫<b>静卦</b>，只看本卦。</p>
+        <p><b>互卦</b>取本卦二三四爻为下卦、三四五爻为上卦，看事情内部隐藏的过程；<b>错卦</b>六爻全部反转，是事情的反面；<b>综卦</b>把卦上下颠倒，是换到对方立场看到的样子。</p>
+      </article>
+      <article class="card">
+        <h3>看哪一句断辞</h3>
+        <p>卦有卦辞，每爻有爻辞。变爻数量不同，主要看的那一句也不同（朱熹《易学启蒙》的归纳）：</p>
+        <table class="tbl">
+          <tr><th>变爻数</th><th>主要依据</th></tr>
+          <tr><td>0</td><td>本卦卦辞</td></tr>
+          <tr><td>1</td><td>本卦变爻的爻辞</td></tr>
+          <tr><td>2</td><td>本卦两个变爻的爻辞，以上面一爻为主</td></tr>
+          <tr><td>3</td><td>本卦卦辞与变卦卦辞合看</td></tr>
+          <tr><td>4</td><td>变卦两个不变爻的爻辞，以下面一爻为主</td></tr>
+          <tr><td>5</td><td>变卦那一个不变爻的爻辞</td></tr>
+          <tr><td>6</td><td>变卦卦辞（乾看用九，坤看用六）</td></tr>
+        </table>
+      </article>
+      <article class="card">
+        <h3>五种起卦方式</h3>
+        <table class="tbl">
+          <tr><th>方式</th><th>做法</th><th>特点</th></tr>
+          <tr><td>金钱卦</td><td>三枚铜钱掷六次</td><td>最通行；变爻数不定，每爻老少各有概率</td></tr>
+          <tr><td>大衍筮法</td><td>四十九根蓍草，三变成一爻，十八变成卦</td><td>最古老，见于《系辞》；老阳多于老阴</td></tr>
+          <tr><td>时间起卦</td><td>农历年月日时取数</td><td>梅花易数；固定一个变爻，可论体用</td></tr>
+          <tr><td>数字起卦</td><td>随心报两三个数</td><td>梅花易数；固定一个变爻</td></tr>
+          <tr><td>手动装卦</td><td>录入自己实物摇得的六爻</td><td>用真铜钱摇完后来这里查解读</td></tr>
+        </table>
+      </article>
+      <article class="card">
+        <h3>纳甲排盘里的名词</h3>
+        <p><b>八宫</b>：六十四卦分属乾、坎、艮、震、巽、离、坤、兑八宫，每宫五行即本卦的“我”。</p>
+        <p><b>世应</b>：世爻代表自己，应爻代表对方或所问之事。</p>
+        <p><b>六亲</b>：每爻的地支五行与本宫五行相比——同我者兄弟，我生者子孙，生我者父母，我克者妻财，克我者官鬼。</p>
+        <p><b>用神</b>：与所问之事对应的那一爻。问财看妻财，问事业看官鬼，问学业看父母，问自身看世爻。</p>
+        <p><b>月建、日辰</b>：起卦当月、当日的地支，是衡量各爻旺衰的标尺。<b>旬空</b>是当旬轮空的两个地支，爻逢空则力量暂时落空。</p>
+        <p><b>六神</b>：青龙、朱雀、勾陈、螣蛇、白虎、玄武，按日干排在六爻上，用来描摹事情的性质与情态。</p>
+      </article>
+      <article class="card">
+        <h3>占卦的规矩</h3>
+        <p>一事一占：问题要具体，一次只问一件事。同一件事不要反复起卦，“初筮告，再三渎，渎则不告”。</p>
+        <p>卦象给出的是“理”与“势”，不是定数。读卦是借一个陌生的角度重新看自己的处境，最终拿主意的还是自己。涉及健康、法律、财务的重大决定，请以专业意见为准。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 记录 ============ -->
+  <section class="page" id="page-history" hidden>
+    <div class="page-head">
+      <h1>占卦记录</h1>
+      <p>记录只保存在这台设备的浏览器里，最多保留 60 条。</p>
+    </div>
+    <div id="historyList"></div>
+  </section>
+</main>
+
+<footer class="foot">卦象示理与势，不作定数。仅供易学研习与参考。</footer>
+
+<div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true"><button class="icon-btn modal-x" id="modalX" aria-label="关闭">✕</button><div id="modalBody"></div></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
